@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes">
+    <title>Salt chlorinator Crystal Pad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            font-size: 16px;
+        }
+
+        body {
+            min-height: 100vh;
+            min-width: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(to bottom right, #ff6b35, #6b2c91);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Fixed width ensures images and text scale identically at 25%, 50%, 100%, 200% zoom */
+        .main-container {
+            background: white;
+            width: 1360px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        header {
+            background-color: transparent;
+            border-bottom: 1px solid #1f29371a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 110px;
+            padding: 10px 24px;
+            flex-wrap: nowrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left img {
+            height: 95px;
+            width: auto;
+            display: block;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #6B2C91, #FF6B35);
+            color: white;
+            padding: 12px 26px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(107, 44, 145, 0.3);
+        }
+
+        main {
+            padding: 0;
+            width: 100%;
+        }
+
+        .carousel-section {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .carousel-inner {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-slides {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: #f9fafb;
+            flex-wrap: wrap;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .carousel-dot.active {
+            background: #6B2C91;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .carousel-info {
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .carousel-info h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #1f2937;
+            word-wrap: break-word;
+        }
+
+        .carousel-info ul {
+            list-style: none;
+        }
+
+        .carousel-info li {
+            padding: 12px 0;
+            font-size: 17px;
+            color: #374151;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            word-wrap: break-word;
+        }
+
+        .carousel-info li:last-child {
+            border-bottom: none;
+        }
+
+        .carousel-info li:before {
+            content: "○";
+            color: #FFB81C;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        section {
+            padding: 20px 30px;
+            width: 100%;
+        }
+
+        section img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6B2C91, #FF6B35);
+            color: white;
+            padding: 40px 24px;
+            width: 100%;
+        }
+
+        .footer-content {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            width: 100%;
+        }
+
+        .footer-logo {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .footer-logo img {
+            max-height: 60px;
+            max-width: 150px;
+            object-fit: contain;
+            filter: brightness(1.1);
+            transition: all 0.3s;
+        }
+
+        .footer-logo:hover img {
+            filter: brightness(1.3);
+            transform: scale(1.05);
+        }
+
+        .footer-bottom {
+            text-align: center;
+        }
+
+        .footer-bottom p:first-child {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom p:last-child {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        #cta-section {
+            background: linear-gradient(135deg, #6B2C91, #FF6B35);
+            color: white;
+            padding: 60px 24px;
+            text-align: center;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        #cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        #cta-section p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .visit-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #6B2C91, #FF6B35);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 16px rgba(107, 44, 145, 0.4);
+            transition: all 0.3s;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .visit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(107, 44, 145, 0.6);
+        }
+
+        .visit-icon { font-size: 20px; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <div class="header-left">
+                <img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1796642400/logo3_-_Copy.png" alt="AQUAGEM Logo">
+            </div>
+            <div class="header-right">
+                <a href="https://www.aquaventuregroup.com" class="contact-btn" target="_blank">Contact Us</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Carousel Section -->
+            <div class="carousel-section">
+                <div class="carousel-container">
+                    <div class="carousel-inner">
+                        <div class="carousel-slides" id="carousel">
+                            <div class="carousel-slide active"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1797057852/Gemini_Generated_Image_xs3maxs3maxs3max.png" alt="Image 2"></div>
+                            <div class="carousel-slide"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1797057574/Gemini_Generated_Image_bgkiy7bgkiy7bgki.png" alt="Image 3"></div>
+                            <div class="carousel-slide"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1797057852/Gemini_Generated_Image_xs3maxs3maxs3max.png" alt="Image 4"></div>
+                            <div class="carousel-slide"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1797057574/Gemini_Generated_Image_bgkiy7bgkiy7bgki.png" alt="Image 5"></div>
+                        </div>
+                    </div>
+                    <div class="carousel-nav">
+                        <span class="carousel-dot active" onclick="showSlide(0)"></span>
+                        <span class="carousel-dot" onclick="showSlide(1)"></span>
+                        <span class="carousel-dot" onclick="showSlide(2)"></span>
+                        <span class="carousel-dot" onclick="showSlide(3)"></span>
+                    </div>
+                </div>
+
+                <div class="carousel-info">
+                    <h2>PRE FILTER</h2>
+                    <ul>
+                        <li>CYCLONE/VORTEX FILTER(VF20)</li>
+                        <li>VORTEX SOLIDS SEPARATION & EASY PURGE</li>
+                        <li>360-DEGREE ADJUSTABLE INPUT & OUTPUT ORIENTATIONS</li>
+                        <li>HIGH FLOW UP TO 20 m³/h FOR MEDIUM & LARGE POOLS</li>
+                        <li>SALTWATER-RESISTANT BUILD UP TO 2.5 BAR & 40°C</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Image 6 -->
+            <section><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1797058153/Gemini_Generated_Image_fn61p3fn61p3fn61.png" alt="Image 6"></section>
+
+            <!-- Image 7 -->
+            <section><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1797059577/Gemini_Generated_Image_pwq722pwq722pwq7.png" alt="Image 7"></section>
+
+            <!-- Image 8 -->
+            <section><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1797058240/Gemini_Generated_Image_w2vbmlw2vbmlw2vb.png" alt="Image 8"></section>
+
+            <!-- Image 9 -->
+            <section><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1797058811/Gemini_Generated_Image_u9npptu9npptu9np.png" alt="Image 9"></section>
+
+            <!-- CTA Section -->
+            <section id="cta-section">
+                <h2>Ready to Transform Your Pool Experience?</h2>
+                <p>Contact us today to learn more about Inverter Salt Chlorinator Crystal Pad</p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logos">
+                    <div class="footer-logo"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1796818553/Transprant_logo.png" alt="Logo 1"></div>
+                    <div class="footer-logo"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1796647076/ChatGPT_Image_Oct_8_2026_11_35_08_AM.png" alt="Logo 2"></div>
+                    <div class="footer-logo"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1796647074/ChatGPT_Image_Oct_8_2026_11_42_28_AM.png" alt="Logo 3"></div>
+                    <div class="footer-logo"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1796647073/AQUAGEM_logo-RGB5-04.png" alt="AQUAGEM Logo"></div>
+                    <div class="footer-logo"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1796647533/202603031156057935.svg" alt="Logo 5"></div>
+                    <div class="footer-logo"><img src="https://res.cloudinary.com/vxi9rgae/image/upload/v1796647613/DA-Logo.svg" alt="Logo 6"></div>
+                </div>
+                <div class="footer-bottom">
+                    <p>Aquaventure Solution Pvt. Ltd.</p>
+                    <p>Jaipur | Mumbai | Kolkata</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Visit Us Button -->
+    <a href="https://www.aquaventure.in" class="visit-button" target="_blank">
+        <span class="visit-icon">🌐</span>
+        <span>Visit Us</span>
+    </a>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto-rotate every 3 seconds
+        setInterval(nextSlide, 3000);
+    </script>
+</body>
+</html>
